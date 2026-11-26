@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bgc" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6FAF8"/>
+      <stop offset="100%" stop-color="#E2ECE7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgc)"/>
+  <ellipse cx="400" cy="404" rx="250" ry="26" fill="#0F1D19" fill-opacity="0.08"/>
+  <!-- Digital Blood Pressure Monitor -->
+  <rect x="230" y="118" width="220" height="260" rx="26" fill="#FFFFFF" stroke="#DCE7E2" stroke-width="4"/>
+  <rect x="256" y="144" width="168" height="128" rx="14" fill="#0F1D19"/>
+  <text x="278" y="206" fill="#2DD4BF" font-family="sans-serif" font-size="42" font-weight="700">120/80</text>
+  <text x="278" y="242" fill="#94A3B8" font-family="monospace" font-size="18">PULSE 68</text>
+  <circle cx="340" cy="322" r="24" fill="#0D9488"/>
+  <path d="M332 322h16M340 314v16" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Medicine pack & heart badge -->
+  <rect x="480" y="186" width="136" height="192" rx="16" fill="#FFFFFF" stroke="#DCE7E2" stroke-width="3"/>
+  <path d="M548 274s-28-17-28-36a16 16 0 0 1 28-10 16 16 0 0 1 28 10c0 19-28 36-28 36z" fill="#FEE2E2" stroke="#DC2626" stroke-width="3.5"/>
+  <rect x="506" y="308" width="84" height="10" rx="5" fill="#CBD5E1"/>
+  <rect x="518" y="328" width="60" height="8" rx="4" fill="#E2E8F0"/>
+</svg>

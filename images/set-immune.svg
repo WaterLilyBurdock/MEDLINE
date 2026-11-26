@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0FDFA"/>
+      <stop offset="100%" stop-color="#E6F4F1"/>
+    </linearGradient>
+    <linearGradient id="bottle" x1="280" y1="120" x2="430" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <ellipse cx="400" cy="402" rx="220" ry="26" fill="#0F1D19" fill-opacity="0.08"/>
+  <!-- Apothecary bottle -->
+  <rect x="315" y="96" width="84" height="36" rx="8" fill="#0F1D19"/>
+  <rect x="295" y="132" width="124" height="24" rx="8" fill="#1E293B"/>
+  <rect x="275" y="154" width="164" height="236" rx="28" fill="url(#bottle)"/>
+  <rect x="292" y="196" width="130" height="128" rx="14" fill="#FFFFFF" fill-opacity="0.94"/>
+  <path d="M357 224v44M335 246h44" stroke="#0D9488" stroke-width="8" stroke-linecap="round"/>
+  <rect x="318" y="286" width="78" height="10" rx="5" fill="#CBD5E1"/>
+  <rect x="332" y="304" width="50" height="8" rx="4" fill="#E2E8F0"/>
+  <!-- Golden Vitamin D3 & Omega-3 capsules -->
+  <g transform="translate(510 340) rotate(-22)">
+    <rect x="-36" y="-17" width="72" height="34" rx="17" fill="#FBBF24" stroke="#D97706" stroke-width="3"/>
+    <ellipse cx="-12" cy="-5" rx="12" ry="4" fill="#FEF3C7" fill-opacity="0.7"/>
+  </g>
+  <g transform="translate(562 378) rotate(14)">
+    <rect x="-34" y="-16" width="68" height="32" rx="16" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
+    <ellipse cx="-10" cy="-5" rx="11" ry="3.5" fill="#FEF3C7" fill-opacity="0.7"/>
+  </g>
+  <g transform="translate(210 364) rotate(26)">
+    <rect x="-32" y="-15" width="64" height="30" rx="15" fill="#0D9488"/>
+    <path d="M0 -15h17a15 15 0 0 1 0 30H0V-15z" fill="#CCFBF1"/>
+  </g>
+</svg>

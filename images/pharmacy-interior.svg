@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#EDF5F2"/>
+  <!-- Minimalist pharmacy shelves -->
+  <rect x="70" y="56" width="660" height="340" rx="18" fill="#FFFFFF" stroke="#DCE7E2" stroke-width="3"/>
+  <line x1="90" y1="156" x2="710" y2="156" stroke="#DCE7E2" stroke-width="4"/>
+  <line x1="90" y1="262" x2="710" y2="262" stroke="#DCE7E2" stroke-width="4"/>
+  <!-- Medicine boxes on shelves -->
+  <rect x="120" y="96" width="56" height="58" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <rect x="188" y="86" width="62" height="68" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+  <rect x="262" y="102" width="52" height="52" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <rect x="460" y="92" width="64" height="62" rx="6" fill="#0D9488"/>
+  <rect x="536" y="98" width="54" height="56" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <rect x="602" y="88" width="66" height="66" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="130" y="196" width="68" height="64" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="212" y="204" width="54" height="56" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <rect x="470" y="196" width="62" height="64" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+  <rect x="546" y="202" width="60" height="58" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <!-- Pharmacy cross sign -->
+  <rect x="356" y="108" width="88" height="88" rx="20" fill="#0D9488"/>
+  <path d="M390 128h20v14h14v20h-14v14h-20v-14h-14v-20h14v-14z" fill="#FFFFFF"/>
+  <!-- Glass counter -->
+  <rect x="70" y="346" width="660" height="96" rx="14" fill="#0F1D19"/>
+  <rect x="96" y="366" width="608" height="12" rx="6" fill="#2DD4BF" fill-opacity="0.35"/>
+</svg>

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>МЕДЛАЙН 24 — Онлайн-аптека с доставкой за 25 минут</title>
+  <meta name="description" content="Круглосуточная онлайн-аптека МЕДЛАЙН 24: лекарства, витамины, быстрая доставка с термоконтролем, онлайн-консультация провизора." />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D9488'/%3E%3Cpath d='M26 16h12v10h10v12H38v10H26V38H16V26h10V16z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- Загрузочный экран -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg class="loader__cross" viewBox="0 0 64 64" fill="none">
+      <rect x="6" y="6" width="52" height="52" rx="14" stroke="rgba(13,148,136,0.22)" stroke-width="2" />
+      <path class="loader__path" d="M26 18h12v8h8v12h-8v8H26v-8h-8V26h8v-8z" stroke="#0D9488" stroke-width="2.5" stroke-linejoin="round" />
+    </svg>
+    <div class="loader__meta">
+      <span>МЕДЛАЙН 24 · АПТЕКА</span>
+      <span id="loaderPct">00%</span>
+    </div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Верхняя строка -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>Круглосуточная онлайн-аптека · Лицензия № Л042-01148</span>
+      <span>Бесплатная доставка от 1 500 ₽ · Термоконтроль +2…+8 °C</span>
+    </div>
+  </div>
+
+  <!-- Шапка -->
+  <header class="header">
+    <nav class="nav container" aria-label="Основная навигация">
+      <a href="#hero" class="logo">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6V4z"/></svg>
+        </span>
+        <span class="logo__text">
+          <strong>МЕДЛАЙН 24</strong>
+          <small>Онлайн-аптека</small>
+        </span>
+      </a>
+
+      <ul class="nav__links">
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#sets">Наборы</a></li>
+        <li><a href="delivery.html">Доставка и зоны</a></li>
+        <li><a href="about.html">О нас</a></li>
+        <li><a href="#consult">Провизор</a></li>
+      </ul>
+
+      <div class="nav__right">
+        <a href="tel:+78005553535" class="nav__phone">8 (800) 555-35-35</a>
+        <button type="button" class="cart-btn" id="cartOpenBtn" aria-label="Открыть корзину">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6 5 3H2"/></svg>
+          <span>Корзина</span>
+          <b class="cart-btn__count" id="cartCount">0</b>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero с векторной Motion-графикой -->
+    <section id="hero" class="hero">
+      <div class="container hero__grid">
+        <div class="hero__info">
+          <div class="hero__badge reveal">
+            <i class="pulse-dot"></i>
+            <span>Открыто 24/7 · Экспресс-доставка от 25 минут</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span class="title-mask"><span class="title-word">Лекарства и витамины</span></span>
+            <span class="title-mask"><span class="title-word text-teal">с доставкой домой</span></span>
+          </h1>
+
+          <p class="hero__lead reveal">
+            Сертифицированные препараты со склада с соблюдением температурного режима. Быстрый поиск по действующему веществу и помощь дежурного провизора.
+          </p>
+
+          <form class="hero__search reveal" id="heroSearchForm">
+            <input type="search" id="heroSearchInput" placeholder="Поиск: Нурофен, Витамин D3, Омега-3..." aria-label="Поиск препаратов" />
+            <button type="submit" class="btn btn--primary">Найти</button>
+          </form>
+
+          <dl class="hero__stats reveal">
+            <div>
+              <dt><span class="counter" data-target="25">0</span> мин</dt>
+              <dd>среднее время доставки</dd>
+            </div>
+            <div>
+              <dt><span class="counter" data-target="12000">0</span>+</dt>
+              <dd>товаров в наличии</dd>
+            </div>
+            <div>
+              <dt>100%</dt>
+              <dd>сертификаты качества</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Векторная Motion-графика онлайн-аптеки -->
+        <div class="hero__motion reveal" aria-hidden="true">
+          <div class="motion-grid"></div>
+          <svg class="pharma-svg" viewBox="0 0 560 400" fill="none">
+            <!-- Пульс-волна ЭКГ -->
+            <path class="ecg-line" d="M20 210 L130 210 L155 170 L180 260 L210 120 L240 285 L265 190 L290 210 L540 210" />
+
+            <!-- Орбиты и молекулы -->
+            <g transform="translate(280, 195)">
+              <g class="orbit-group">
+                <circle cx="0" cy="0" r="128" class="orbit-ring" />
+                <circle cx="0" cy="0" r="88" class="orbit-ring orbit-ring--dash" />
+                <circle cx="128" cy="0" r="9" class="node-dot" />
+                <circle cx="-128" cy="0" r="7" class="node-dot node-dot--soft" />
+                <circle cx="0" cy="-88" r="7" class="node-dot" />
+              </g>
+            </g>
+
+            <!-- Центральная капсула -->
+            <g transform="translate(280, 195) rotate(-32)">
+              <g class="capsule-float">
+                <rect x="-54" y="-24" width="108" height="48" rx="24" class="cap-shell" />
+                <path d="M0 -24 H30 A24 24 0 0 1 54 0 A24 24 0 0 1 30 24 H0 Z" class="cap-half" />
+                <line x1="-28" y1="-10" x2="-8" y2="-10" class="cap-shine" />
+              </g>
+            </g>
+
+            <!-- Плавающие мини-таблетки -->
+            <g transform="translate(112, 92) rotate(18)">
+              <g class="pill-float pill-float--a">
+                <rect x="-18" y="-9" width="36" height="18" rx="9" class="mini-pill" />
+              </g>
+            </g>
+            <g transform="translate(454, 298) rotate(-24)">
+              <g class="pill-float pill-float--b">
+                <rect x="-20" y="-10" width="40" height="20" rx="10" class="mini-pill" />
+              </g>
+            </g>
+          </svg>
+
+          <div class="motion-hud">
+            <span class="motion-hud__tag">ТЕРМОКОНТРОЛЬ +2…+8 °C</span>
+            <span class="motion-hud__ticker" id="pharmaTicker">ДОСТАВКА ОТ 25 МИНУТ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Бегущая строка категорий -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>ВИТАМИНЫ И БАДЫ</span><i></i>
+        <span>ПРОСТУДА И ИММУНИТЕТ</span><i></i>
+        <span>КАРДИОЛОГИЯ</span><i></i>
+        <span>ТЕРМОДОСТАВКА 24/7</span><i></i>
+        <span>КОНСУЛЬТАЦИЯ ПРОВИЗОРА</span><i></i>
+        <span>ВИТАМИНЫ И БАДЫ</span><i></i>
+        <span>ПРОСТУДА И ИММУНИТЕТ</span><i></i>
+        <span>КАРДИОЛОГИЯ</span><i></i>
+        <span>ТЕРМОДОСТАВКА 24/7</span><i></i>
+        <span>КОНСУЛЬТАЦИЯ ПРОВИЗОРА</span><i></i>
+      </div>
+    </div>
+
+    <!-- Каталог препаратов -->
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Популярные препараты</span>
+            <h2 class="section-title">Каталог аптеки</h2>
+          </div>
+          <p class="section-note">Добавляйте нужные позиции в корзину — оформим заказ за 1 минуту.</p>
+        </div>
+
+        <div class="toolbar reveal">
+          <div class="pills" id="catFilters">
+            <button type="button" class="pill is-active" data-cat="all">Все товары</button>
+            <button type="button" class="pill" data-cat="cold">Простуда</button>
+            <button type="button" class="pill" data-cat="vitamins">Витамины</button>
+            <button type="button" class="pill" data-cat="pain">Обезболивающие</button>
+            <button type="button" class="pill" data-cat="heart">Сердце</button>
+          </div>
+          <input type="search" id="catalogSearch" class="search-input" placeholder="Фильтр по названию..." aria-label="Фильтр по названию препарата" />
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <article class="product-card reveal" data-id="nurofen" data-cat="pain" data-name="Нурофен Экспресс 200 мг" data-price="390">
+            <div class="product-card__top">
+              <span class="tag tag--otc">Без рецепта</span>
+              <span class="sku">20 капс.</span>
+            </div>
+            <div class="product-card__art" aria-hidden="true">
+              <svg viewBox="0 0 80 48"><rect x="14" y="12" width="52" height="24" rx="12" fill="#0D9488"/><path d="M40 12h14a12 12 0 0 1 0 24H40V12z" fill="#CCFBF1"/></svg>
+            </div>
+            <h3>Нурофен Экспресс</h3>
+            <p>Ибупрофен 200 мг · Быстрое снятие боли и жара</p>
+            <div class="product-card__foot">
+              <strong class="price">390 ₽</strong>
+              <button type="button" class="btn btn--primary btn--sm add-to-cart">В корзину</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="vitd3" data-cat="vitamins" data-name="Витамин D3 2000 МЕ" data-price="640">
+            <div class="product-card__top">
+              <span class="tag tag--otc">БАД</span>
+              <span class="sku">90 капс.</span>
+            </div>
+            <div class="product-card__art" aria-hidden="true">
+              <svg viewBox="0 0 80 48"><circle cx="40" cy="24" r="14" fill="#F59E0B" fill-opacity="0.22" stroke="#D97706" stroke-width="2.2"/><circle cx="40" cy="24" r="6" fill="#D97706"/></svg>
+            </div>
+            <h3>Витамин D3 2000 МЕ</h3>
+            <p>Холекальциферол · Поддержка иммунитета и костей</p>
+            <div class="product-card__foot">
+              <strong class="price">640 ₽</strong>
+              <button type="button" class="btn btn--primary btn--sm add-to-cart">В корзину</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="teraflu" data-cat="cold" data-name="ТераФлю Экстра лимон" data-price="520">
+            <div class="product-card__top">
+              <span class="tag tag--otc">Без рецепта</span>
+              <span class="sku">10 саше</span>
+            </div>
+            <div class="product-card__art" aria-hidden="true">
+              <svg viewBox="0 0 80 48"><rect x="20" y="8" width="40" height="32" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/><path d="M32 24h16M40 16v16" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>ТераФлю Экстра</h3>
+            <p>Порошок для раствора · Симптомы простуды и гриппа</p>
+            <div class="product-card__foot">
+              <strong class="price">520 ₽</strong>
+              <button type="button" class="btn btn--primary btn--sm add-to-cart">В корзину</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="omega3" data-cat="vitamins" data-name="Омега-3 1000 мг" data-price="890">
+            <div class="product-card__top">
+              <span class="tag tag--otc">БАД</span>
+              <span class="sku">60 капс.</span>
+            </div>
+            <div class="product-card__art" aria-hidden="true">
+              <svg viewBox="0 0 80 48"><rect x="16" y="13" width="48" height="22" rx="11" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><line x1="28" y1="20" x2="46" y2="20" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Омега-3 1000 мг</h3>
+            <p>ЭПК и ДГК высокой очистки · Для сердца и сосудов</p>
+            <div class="product-card__foot">
+              <strong class="price">890 ₽</strong>
+              <button type="button" class="btn btn--primary btn--sm add-to-cart">В корзину</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="cardio" data-cat="heart" data-name="Кардиомагнил 75 мг" data-price="340">
+            <div class="product-card__top">
+              <span class="tag tag--otc">Без рецепта</span>
+              <span class="sku">100 табл.</span>
+            </div>
+            <div class="product-card__art" aria-hidden="true">
+              <svg viewBox="0 0 80 48"><path d="M40 37s-14-8.8-14-18a8 8 0 0 1 14-5.2A8 8 0 0 1 54 19c0 9.2-14 18-14 18z" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/></svg>
+            </div>
+            <h3>Кардиомагнил 75 мг</h3>
+            <p>АСК + магний · Профилактика сердечно-сосудистых рисков</p>
+            <div class="product-card__foot">
+              <strong class="price">340 ₽</strong>
+              <button type="button" class="btn btn--primary btn--sm add-to-cart">В корзину</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="aquamaris" data-cat="cold" data-name="Аква Марис Классик" data-price="470">
+            <div class="product-card__top">
+              <span class="tag tag--otc">Без рецепта</span>
+              <span class="sku">30 мл</span>
+            </div>
+            <div class="product-card__art" aria-hidden="true">
+              <svg viewBox="0 0 80 48"><path d="M40 10c7 9 12 15.5 12 21a12 12 0 1 1-24 0c0-5.5 5-12 12-21z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/></svg>
+            </div>
+            <h3>Аква Марис Спрей</h3>
+            <p>Изотоническая морская вода · Бережное очищение</p>
+            <div class="product-card__foot">
+              <strong class="price">470 ₽</strong>
+              <button type="button" class="btn btn--primary btn--sm add-to-cart">В корзину</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сервис и доставка -->
+    <section id="services" class="section section--alt">
+      <div class="container">
+        <span class="eyebrow reveal">Стандарты качества</span>
+        <h2 class="section-title reveal" style="margin-bottom: 28px;">Почему выбирают МЕДЛАЙН 24</h2>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <span class="service-card__num">01 / ЛОГИСТИКА</span>
+            <h3>Доставка за 25 минут</h3>
+            <p>Курьеры забирают заказ из ближайшей дежурной аптеки в герметичных термосумках.</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-card__num">02 / КОНТРОЛЬ</span>
+            <h3>Маркировка «Честный ЗНАК»</h3>
+            <p>Каждая упаковка проходит проверку подлинности и сроков годности перед отправкой.</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-card__num">03 / ПОДДЕРЖКА</span>
+            <h3>Дежурный провизор 24/7</h3>
+            <p>Поможем подобрать аналог по действующему веществу и уточнить совместимость препаратов.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Готовые аптечки и наборы с фотографиями -->
+    <section id="sets" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Готовые решения</span>
+            <h2 class="section-title">Сезонные наборы и аптечки</h2>
+          </div>
+          <p class="section-note">Собраны нашими провизорами со скидкой 15% — добавляйте весь комплект в один клик.</p>
+        </div>
+
+        <div class="sets-grid">
+          <article class="set-card reveal" data-id="set-home" data-name="Набор «Домашняя аптечка»" data-price="1490">
+            <div class="set-card__img">
+              <span class="set-card__badge">Хит · −15%</span>
+              <img
+                src="images/set-home.jpg"
+                alt="Домашняя аптечка и препараты первой помощи"
+                data-fallback="Домашняя аптечка"
+                loading="lazy"
+              />
+            </div>
+            <div class="set-card__body">
+              <h3>Домашняя аптечка</h3>
+              <p>Обезболивающие, антисептик, термометр и пластыри на каждый день.</p>
+              <div class="set-card__foot">
+                <strong class="price">1 490 ₽</strong>
+                <button type="button" class="btn btn--primary btn--sm add-set-cart">Добавить набор</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="set-card reveal" data-id="set-immune" data-name="Набор «Иммунитет Pro»" data-price="1850">
+            <div class="set-card__img">
+              <span class="set-card__badge">Сезон · −15%</span>
+              <img
+                src="images/set-immune.svg"
+                alt="Витамины и капсулы для иммунитета"
+                data-fallback="Иммунитет Pro"
+                loading="lazy"
+              />
+            </div>
+            <div class="set-card__body">
+              <h3>Иммунитет Pro</h3>
+              <p>Витамин D3 2000 МЕ, Омега-3 1000 мг, витамин C и цинк в одном курсе.</p>
+              <div class="set-card__foot">
+                <strong class="price">1 850 ₽</strong>
+                <button type="button" class="btn btn--primary btn--sm add-set-cart">Добавить набор</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="set-card reveal" data-id="set-lab" data-name="Набор «Термоконтроль +2…+8 °C»" data-price="2190">
+            <div class="set-card__img">
+              <span class="set-card__badge">Аптека 24/7</span>
+              <img
+                src="images/set-cardio.svg"
+                alt="Фармацевтический склад и контроль качества"
+                data-fallback="Фарма-контроль"
+                loading="lazy"
+              />
+            </div>
+            <div class="set-card__body">
+              <h3>Кардио и сосуды</h3>
+              <p>Комплекс для поддержки сердца, магний B6 и точный контроль давления.</p>
+              <div class="set-card__foot">
+                <strong class="price">2 190 ₽</strong>
+                <button type="button" class="btn btn--primary btn--sm add-set-cart">Добавить набор</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Интерактивная схема доставки (Motion-графика маршрута) -->
+    <section id="workflow" class="section section--alt">
+      <div class="container">
+        <div class="workflow-head">
+          <div class="reveal">
+            <span class="eyebrow">Как мы работаем</span>
+            <h2 class="section-title">Путь заказа за 25 минут</h2>
+          </div>
+          <div class="route-viz reveal" aria-hidden="true">
+            <svg viewBox="0 0 420 90" fill="none">
+              <path class="route-bg" d="M24 52 Q115 14 210 48 T396 40" />
+              <path class="route-flow" d="M24 52 Q115 14 210 48 T396 40" />
+              <circle cx="24" cy="52" r="6" class="route-node" />
+              <circle cx="210" cy="48" r="6" class="route-node" />
+              <circle cx="396" cy="40" r="7" class="route-node route-node--end" />
+              <circle cx="24" cy="52" r="5" class="route-runner" id="routeRunner" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="workflow-track" aria-hidden="true"><i class="workflow-track__fill" id="workflowFill"></i></div>
+
+        <div class="workflow-grid">
+          <article class="step-card reveal">
+            <span class="step-card__num">01</span>
+            <h3>Проверка заказа</h3>
+            <p>Провизор сверяет состав корзины и наличие на ближайшем складе за 2 минуты.</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-card__num">02</span>
+            <h3>Сканирование кодов</h3>
+            <p>Каждая пачка проходит проверку в системе «Честный ЗНАК» перед упаковкой.</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-card__num">03</span>
+            <h3>Термобокс +2…+8 °C</h3>
+            <p>Запечатываем заказ в герметичный контейнер с контролем температуры.</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-card__num">04</span>
+            <h3>Передача у двери</h3>
+            <p>Курьер доставляет заказ в течение 25 минут и выдает фискальный чек.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Частые вопросы (FAQ) -->
+    <section id="faq" class="section">
+      <div class="container faq-layout">
+        <div class="reveal">
+          <span class="eyebrow">Ответы провизора</span>
+          <h2 class="section-title">Частые вопросы</h2>
+          <p class="consult-text">Собрали важные детали о сертификации, хранении и доставке лекарств.</p>
+          <div class="faq-photo">
+            <img
+              src="images/pharmacy-interior.svg"
+              alt="Интерьер современной аптеки МЕДЛАЙН 24"
+              data-fallback="Аптека МЕДЛАЙН 24"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="faq-list reveal" id="faqList">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-btn" aria-expanded="true">
+              <span>Как убедиться в подлинности препаратов?</span>
+              <i>+</i>
+            </button>
+            <div class="faq-panel">
+              <p>Все лекарства поступают напрямую от официальных дистрибьюторов и имеют код маркировки «Честный ЗНАК», который можно проверить при получении.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Как доставляются термолабильные лекарства?</span>
+              <i>+</i>
+            </button>
+            <div class="faq-panel">
+              <p>Для препаратов, требующих холодовой цепи (+2…+8 °C), используются специальные термоконтейнеры с хладоэлементами.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Можно ли заказать рецептурный препарат?</span>
+              <i>+</i>
+            </button>
+            <div class="faq-panel">
+              <p>Рецептурные препараты бронируются онлайн и выдаются при предъявлении рецепта установленного образца в ближайшей аптеке или курьеру-фармацевту.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Сколько стоит экспресс-доставка?</span>
+              <i>+</i>
+            </button>
+            <div class="faq-panel">
+              <p>При заказе от 1 500 ₽ доставка бесплатна. Для заказов на меньшую сумму стоимость курьерской доставки составляет 149 ₽.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Акции и спецпредложения -->
+    <section id="promos" class="section">
+      <div class="container">
+        <div class="promos-grid">
+          <article class="promo-card promo-card--teal reveal">
+            <span class="promo-card__tag">Первый заказ</span>
+            <h3>Скидка 20% по промокоду</h3>
+            <p>Действует на витамины, косметику и безрецептурные препараты при заказе онлайн.</p>
+            <div class="promo-card__bar">
+              <code class="promo-code" id="promoCode">MED24</code>
+              <button type="button" class="btn btn--primary btn--sm" id="copyPromoBtn">Скопировать</button>
+            </div>
+          </article>
+
+          <article class="promo-card reveal">
+            <span class="promo-card__tag">Экспресс 24/7</span>
+            <h3>Бесплатная доставка от 1 500 ₽</h3>
+            <p>Привезём заказ в термосумке из ближайшей дежурной аптеки в любое время суток.</p>
+            <a href="delivery.html" class="promo-card__link">Проверить зоны доставки →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Отзывы покупателей -->
+    <section id="reviews" class="section section--alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Доверие клиентов</span>
+            <h2 class="section-title">Отзывы о доставке</h2>
+          </div>
+          <p class="section-note">Средняя оценка сервиса — 4.9 из 5 на основе 1 800+ доставленных заказов.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div class="review-card__head">
+              <strong>Анна К.</strong>
+              <span>★★★★★ · 19 мин</span>
+            </div>
+            <p>Заказывала ребёнку жаропонижающее и спрей ночью — курьер приехал через 19 минут, всё с чеком и маркировкой.</p>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-card__head">
+              <strong>Дмитрий В.</strong>
+              <span>★★★★★ · 24 мин</span>
+            </div>
+            <p>Очень выручил дежурный провизор: подсказал точный аналог по действующему веществу и сразу оформил доставку.</p>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-card__head">
+              <strong>Елена С.</strong>
+              <span>★★★★★ · 22 мин</span>
+            </div>
+            <p>Термолабильный препарат привезли в опломбированном термобоксе с хладоэлементом. Сервис на уровне клиники.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Консультация провизора -->
+    <section id="consult" class="section">
+      <div class="container consult-grid">
+        <div class="reveal">
+          <span class="eyebrow">Онлайн-помощь</span>
+          <h2 class="section-title">Нужен подбор препарата или рецептурный резерв?</h2>
+          <p class="consult-text">
+            Оставьте телефон или название лекарства — дежурный провизор перезвонит в течение 5 минут и подскажет наличие в ближайшей аптеке.
+          </p>
+        </div>
+
+        <form class="consult-form reveal" id="consultForm">
+          <input type="text" name="name" placeholder="Ваше имя" required />
+          <input type="tel" name="phone" placeholder="+7 (999) 000-00-00" required />
+          <input type="text" name="query" placeholder="Препарат или вопрос провизору" />
+          <button type="submit" class="btn btn--primary" style="width: 100%;">Заказать звонок провизора</button>
+          <p class="form-status" id="consultStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Выдвижная корзина -->
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Корзина заказа">
+    <div class="cart-drawer__bg" data-close-cart></div>
+    <div class="cart-drawer__panel">
+      <div class="cart-drawer__head">
+        <h3>Ваш заказ</h3>
+        <button type="button" class="cart-drawer__close" data-close-cart aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="cart-drawer__items" id="cartItems">
+        <p class="cart-empty">Корзина пока пуста</p>
+      </div>
+      <form class="cart-drawer__foot" id="checkoutForm">
+        <div class="cart-total">
+          <span>Итого:</span>
+          <strong id="cartTotal">0 ₽</strong>
+        </div>
+        <input type="tel" id="checkoutPhone" placeholder="+7 (999) 000-00-00" required />
+        <button type="submit" class="btn btn--primary" style="width: 100%;">Оформить доставку</button>
+        <p class="form-status" id="checkoutStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>МЕДЛАЙН 24 · Онлайн-аптека с доставкой</span>
+      <div class="footer__links">
+        <a href="index.html">Каталог</a>
+        <a href="delivery.html">Доставка и зоны</a>
+        <a href="about.html">О компании</a>
+      </div>
+      <span>Горячая линия: 8 (800) 555-35-35</span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
